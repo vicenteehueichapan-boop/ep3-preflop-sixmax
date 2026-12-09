@@ -98,7 +98,7 @@ jobs:
           docker compose config -q
           docker compose -f compose.yaml -f compose.local.yaml config -q
       - name: Trivy (vulnerabilidades críticas corregibles en la imagen API)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
           image-ref: preflop-api:${{ github.sha }}
           severity: CRITICAL
