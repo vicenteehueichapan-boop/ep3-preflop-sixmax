@@ -23,7 +23,8 @@
         "w": 24,
         "x": 0,
         "y": 0
-      }
+      },
+      "id": 1
     },
     {
       "type": "stat",
@@ -56,7 +57,8 @@
         },
         "overrides": []
       },
-      "options": {}
+      "options": {},
+      "id": 2
     },
     {
       "type": "stat",
@@ -105,7 +107,8 @@
         },
         "overrides": []
       },
-      "options": {}
+      "options": {},
+      "id": 3
     },
     {
       "type": "stat",
@@ -152,7 +155,8 @@
       },
       "options": {
         "colorMode": "background"
-      }
+      },
+      "id": 4
     },
     {
       "type": "stat",
@@ -201,7 +205,8 @@
         },
         "overrides": []
       },
-      "options": {}
+      "options": {},
+      "id": 5
     },
     {
       "type": "stat",
@@ -230,11 +235,28 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "percent"
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 80
+              },
+              {
+                "color": "green",
+                "value": 90
+              }
+            ]
+          }
         },
         "overrides": []
       },
-      "options": {}
+      "options": {},
+      "id": 6
     },
     {
       "type": "row",
@@ -245,7 +267,8 @@
         "w": 24,
         "x": 0,
         "y": 6
-      }
+      },
+      "id": 7
     },
     {
       "type": "timeseries",
@@ -278,7 +301,8 @@
         },
         "overrides": []
       },
-      "options": {}
+      "options": {},
+      "id": 8
     },
     {
       "type": "timeseries",
@@ -329,7 +353,8 @@
         },
         "overrides": []
       },
-      "options": {}
+      "options": {},
+      "id": 9
     },
     {
       "type": "timeseries",
@@ -362,7 +387,8 @@
         },
         "overrides": []
       },
-      "options": {}
+      "options": {},
+      "id": 10
     },
     {
       "type": "timeseries",
@@ -404,7 +430,8 @@
         },
         "overrides": []
       },
-      "options": {}
+      "options": {},
+      "id": 11
     },
     {
       "type": "row",
@@ -415,7 +442,8 @@
         "w": 24,
         "x": 0,
         "y": 22
-      }
+      },
+      "id": 12
     },
     {
       "type": "piechart",
@@ -448,7 +476,8 @@
         },
         "overrides": []
       },
-      "options": {}
+      "options": {},
+      "id": 13
     },
     {
       "type": "bargauge",
@@ -481,7 +510,8 @@
         },
         "overrides": []
       },
-      "options": {}
+      "options": {},
+      "id": 14
     },
     {
       "type": "timeseries",
@@ -523,7 +553,8 @@
         },
         "overrides": []
       },
-      "options": {}
+      "options": {},
+      "id": 15
     },
     {
       "type": "row",
@@ -534,7 +565,8 @@
         "w": 24,
         "x": 0,
         "y": 31
-      }
+      },
+      "id": 16
     },
     {
       "type": "timeseries",
@@ -567,7 +599,8 @@
         },
         "overrides": []
       },
-      "options": {}
+      "options": {},
+      "id": 17
     },
     {
       "type": "timeseries",
@@ -600,7 +633,8 @@
         },
         "overrides": []
       },
-      "options": {}
+      "options": {},
+      "id": 18
     },
     {
       "type": "alertlist",
@@ -630,7 +664,8 @@
           "firing": true,
           "pending": true
         }
-      }
+      },
+      "id": 19
     }
   ]
 }

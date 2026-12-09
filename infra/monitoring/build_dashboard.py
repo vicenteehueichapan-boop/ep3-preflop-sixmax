@@ -55,7 +55,9 @@ panel("stat", "Tasa de error 5xx (5 min)", [("preflop:http_error_ratio:5m * 100"
       thresholds([{"color": "green", "value": None}, {"color": "orange", "value": 3}, {"color": "red", "value": 5}]))
 panel("stat", "Concordancia modelo vs referencia", [
     ('sum(preflop_predictions_total{matches_reference="true"}) / clamp_min(sum(preflop_predictions_total), 1) * 100', "concordancia")],
-    20, 4, 5, "percent", description="Indicador de negocio: % de recomendaciones que coinciden con la política de la academia.")
+    20, 4, 5, "percent",
+    thresholds([{"color": "red", "value": None}, {"color": "orange", "value": 80}, {"color": "green", "value": 90}]),
+    description="Indicador de negocio: % de recomendaciones que coinciden con la política de la academia.")
 y += 5
 
 row("Tráfico y latencia")
@@ -94,6 +96,10 @@ panel("alertlist", "Alertas activas", [], 16, 8, 7, None,
       {"options": {"alertInstanceLabelFilter": "", "showInstances": True, "stateFilter": {"firing": True, "pending": True}},
        "targets": []})
 y += 7
+
+# Grafana necesita un id único por panel para renderizarlos.
+for number, item in enumerate(panels, start=1):
+    item["id"] = number
 
 dashboard = {
     "uid": "preflop-overview", "title": "Preflop Six Max · Operación", "tags": ["preflop", "eft"],

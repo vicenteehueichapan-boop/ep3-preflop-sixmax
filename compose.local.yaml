@@ -38,3 +38,6 @@ services:
   worker:
     <<: *local-logging
     environment: *local-app-env
+  node-exporter:
+    # Docker Desktop no admite propagación rslave; en local basta con montar / en solo lectura.
+    volumes: !override ["/:/host:ro"]

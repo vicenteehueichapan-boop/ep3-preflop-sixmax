@@ -1,0 +1,10 @@
+Count,Message,Traceback,Nodes
+1,429 Client Error: Too Many Requests for url: http://127.0.0.1:8000/v1/demo/session,"  File ""C:\Users\Vivobook Pro 15\Desktop\SEGUNDO_SEMESTRE\04_Arquitectura_de_sistemas_ia_001D\EFT\preflop-sixmax\.venv\Lib\site-packages\locust\user\users.py"", line 173, in run
+    self.on_start()
+  File ""C:\Users\Vivobook Pro 15\Desktop\SEGUNDO_SEMESTRE\04_Arquitectura_de_sistemas_ia_001D\EFT\preflop-sixmax\locustfile.py"", line 29, in on_start
+    response.raise_for_status()
+  File ""C:\Users\Vivobook Pro 15\Desktop\SEGUNDO_SEMESTRE\04_Arquitectura_de_sistemas_ia_001D\EFT\preflop-sixmax\.venv\Lib\site-packages\locust\clients.py"", line 361, in raise_for_status
+    Response.raise_for_status(self)
+  File ""C:\Users\Vivobook Pro 15\Desktop\SEGUNDO_SEMESTRE\04_Arquitectura_de_sistemas_ia_001D\EFT\preflop-sixmax\.venv\Lib\site-packages\requests\models.py"", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+",local
