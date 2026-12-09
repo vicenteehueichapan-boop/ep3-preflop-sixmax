@@ -10,6 +10,10 @@ if ! grep -q '^GRAFANA_ADMIN_PASSWORD=' .env; then
   chmod 600 .env
 fi
 
+if ! grep -q '^COACH_PASSWORD=' .env; then
+  printf 'COACH_PASSWORD=%s\n' "$(openssl rand -base64 24 | tr -d '/+=')" >> .env
+fi
+
 # 2. Nginx: publicar /grafana/ por HTTPS (TLS + login de Grafana).
 CONF=/etc/nginx/conf.d/ep3-preflop.conf
 if ! grep -q 'location /grafana/' "$CONF"; then

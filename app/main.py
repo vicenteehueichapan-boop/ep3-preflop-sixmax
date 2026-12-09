@@ -16,7 +16,7 @@ from fastapi.responses import JSONResponse
 from fastapi.security import APIKeyCookie, OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import func, select, text
+from sqlalchemy import case, func, select, text
 
 from app.config import Settings
 from app.db import Analysis, Outbox, ProcessedEvent, User, database, process_event
@@ -70,6 +70,9 @@ def create_app(settings=None, predictor=None):
     with sessions.begin() as session:
         if not session.get(User, settings.demo_username):
             session.add(User(id=settings.demo_username, password_hash=hasher.hash(settings.demo_password)))
+        # La cuenta de entrenador solo existe si se configuró su clave (sin clave por defecto).
+        if settings.coach_password and not session.get(User, settings.coach_username):
+            session.add(User(id=settings.coach_username, password_hash=hasher.hash(settings.coach_password)))
     backends = {"local": lambda: LocalInference(), "sagemaker": lambda: SageMakerInference(settings), "http": lambda: HttpInference(settings)}
     predictor = predictor or backends[settings.model_backend]()
     limiter = SlidingRateLimit()
@@ -155,6 +158,17 @@ def create_app(settings=None, predictor=None):
         limiter.check("api:" + username, settings.rate_limit)
         return username
 
+    def role_of(username):
+        # El rol se decide en el servidor según la configuración, no según lo que diga el cliente.
+        if settings.coach_password and username == settings.coach_username:
+            return "coach"
+        return "student"
+
+    def require_coach(username=Depends(current_user)):
+        if role_of(username) != "coach":
+            raise HTTPException(403, "Requiere rol entrenador.")
+        return username
+
     @app.post("/v1/demo/session")
     def guest_session(request: Request):
         same_origin(request)
@@ -190,7 +204,7 @@ def create_app(settings=None, predictor=None):
                 raise HTTPException(401, "Usuario o clave incorrectos.", headers={"WWW-Authenticate": "Bearer"})
         expiry = datetime.now(timezone.utc) + timedelta(minutes=30)
         token = jwt.encode({"sub": user.id, "exp": expiry, "iss": "preflop-api", "aud": "preflop"}, settings.jwt_secret, algorithm="HS256")
-        return {"access_token": token, "token_type": "bearer", "expires_in": 1800}
+        return {"access_token": token, "token_type": "bearer", "expires_in": 1800, "role": role_of(user.id)}
 
     app.state.dummy_hash = hasher.hash(str(uuid.uuid4()))
 
@@ -273,6 +287,23 @@ def create_app(settings=None, predictor=None):
             return {"total": total, "processed_events": processed, "distribution": distribution,
                 "matches_reference": matches, "event_transport": settings.event_transport,
                 "recent": [{**i.payload, "created_at": i.created_at} for i in items]}
+
+    @app.get("/v1/coach/summary")
+    def coach_summary(username=Depends(require_coach)):
+        """Vista agregada para el entrenador: concordancia por situación y manos con más discrepancias."""
+        matches = func.sum(case((Analysis.action == Analysis.reference_action, 1), else_=0))
+        with sessions() as session:
+            total, students, agreed = session.execute(select(
+                func.count(Analysis.id), func.count(func.distinct(Analysis.user_id)), matches)).one()
+            by_scenario = session.execute(select(Analysis.scenario, func.count(Analysis.id), matches)
+                .group_by(Analysis.scenario).order_by(Analysis.scenario)).all()
+            mismatches = session.execute(select(Analysis.scenario, Analysis.hand, func.count(Analysis.id).label("n"))
+                .where(Analysis.action != Analysis.reference_action)
+                .group_by(Analysis.scenario, Analysis.hand).order_by(func.count(Analysis.id).desc()).limit(5)).all()
+        ratio = lambda a, n: round((a or 0) / n, 4) if n else None  # noqa: E731
+        return {"analyses": total, "students": students, "agreement": ratio(agreed, total),
+                "by_scenario": [{"scenario": s, "analyses": n, "agreement": ratio(a, n)} for s, n, a in by_scenario],
+                "top_mismatches": [{"scenario": s, "hand": h, "count": n} for s, h, n in mismatches]}
 
     @app.get("/health/live")
     def live():

@@ -10,6 +10,7 @@ wanted = {
     "DB_PASSWORD": secrets.token_hex(16),
     "RABBIT_PASSWORD": secrets.token_hex(16),
     "GRAFANA_ADMIN_PASSWORD": secrets.token_urlsafe(16),
+    "COACH_PASSWORD": secrets.token_urlsafe(16),
     "AWS_DEFAULT_REGION": "us-east-1",
 }
 added = [key for key in wanted if key not in current]
