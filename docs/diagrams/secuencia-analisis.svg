@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="720" viewBox="0 0 1500 720" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="1500" height="720" fill="#fff"/>
+<text x="24" y="36" font-size="22" font-weight="700" fill="#0b2540">Secuencia · POST /v1/analyses (síncrono) y evento (asíncrono)</text>
+<rect x="20" y="60" width="140" height="40" rx="6" fill="#438DD5"/>
+<text x="90" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Navegador</text>
+<line x1="90" y1="100" x2="90" y2="690" stroke="#999" stroke-dasharray="5 5"/>
+<rect x="200" y="60" width="140" height="40" rx="6" fill="#438DD5"/>
+<text x="270" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Nginx</text>
+<line x1="270" y1="100" x2="270" y2="690" stroke="#999" stroke-dasharray="5 5"/>
+<rect x="380" y="60" width="140" height="40" rx="6" fill="#438DD5"/>
+<text x="450" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">FastAPI</text>
+<line x1="450" y1="100" x2="450" y2="690" stroke="#999" stroke-dasharray="5 5"/>
+<rect x="560" y="60" width="140" height="40" rx="6" fill="#438DD5"/>
+<text x="630" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">SageMaker</text>
+<line x1="630" y1="100" x2="630" y2="690" stroke="#999" stroke-dasharray="5 5"/>
+<rect x="740" y="60" width="140" height="40" rx="6" fill="#438DD5"/>
+<text x="810" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">PostgreSQL</text>
+<line x1="810" y1="100" x2="810" y2="690" stroke="#999" stroke-dasharray="5 5"/>
+<rect x="920" y="60" width="140" height="40" rx="6" fill="#438DD5"/>
+<text x="990" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Publicador</text>
+<line x1="990" y1="100" x2="990" y2="690" stroke="#999" stroke-dasharray="5 5"/>
+<rect x="1100" y="60" width="140" height="40" rx="6" fill="#438DD5"/>
+<text x="1170" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">RabbitMQ</text>
+<line x1="1170" y1="100" x2="1170" y2="690" stroke="#999" stroke-dasharray="5 5"/>
+<rect x="1280" y="60" width="140" height="40" rx="6" fill="#438DD5"/>
+<text x="1350" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Worker</text>
+<line x1="1350" y1="100" x2="1350" y2="690" stroke="#999" stroke-dasharray="5 5"/>
+<line x1="90" y1="140" x2="270" y2="140" stroke="#333" stroke-width="1.5"/>
+<polygon points="270.0,140.0 259.9,144.3 259.9,135.7" fill="#333"/>
+<text x="180.0" y="134" text-anchor="middle" font-size="12" fill="#222">POST /v1/analyses (cookie JWT)</text>
+<line x1="270" y1="186" x2="450" y2="186" stroke="#333" stroke-width="1.5"/>
+<polygon points="450.0,186.0 439.9,190.3 439.9,181.7" fill="#333"/>
+<text x="360.0" y="180" text-anchor="middle" font-size="12" fill="#222">proxy HTTP</text>
+<rect x="458" y="218" width="250" height="22" fill="#F4F6F8" stroke="#bbb"/>
+<text x="464" y="234" font-size="12" fill="#333">valida sesión, origen, rate limit y jugada</text>
+<line x1="450" y1="278" x2="630" y2="278" stroke="#333" stroke-width="1.5"/>
+<polygon points="630.0,278.0 619.9,282.3 619.9,273.7" fill="#333"/>
+<text x="540.0" y="272" text-anchor="middle" font-size="12" fill="#222">InvokeEndpoint {scenario, hand}</text>
+<line x1="630" y1="324" x2="450" y2="324" stroke="#333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polygon points="450.0,324.0 460.1,319.7 460.1,328.3" fill="#333"/>
+<text x="540.0" y="318" text-anchor="middle" font-size="12" fill="#222">{action, scores, version}</text>
+<line x1="450" y1="370" x2="810" y2="370" stroke="#333" stroke-width="1.5"/>
+<polygon points="810.0,370.0 799.9,374.3 799.9,365.7" fill="#333"/>
+<text x="630.0" y="364" text-anchor="middle" font-size="12" fill="#222">BEGIN · INSERT análisis + outbox · COMMIT</text>
+<line x1="450" y1="416" x2="90" y2="416" stroke="#333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polygon points="90.0,416.0 100.1,411.7 100.1,420.3" fill="#333"/>
+<text x="270.0" y="410" text-anchor="middle" font-size="12" fill="#222">201 recomendación + referencia</text>
+<line x1="990" y1="462" x2="810" y2="462" stroke="#333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polygon points="810.0,462.0 820.1,457.7 820.1,466.3" fill="#333"/>
+<text x="900.0" y="456" text-anchor="middle" font-size="12" fill="#222">SELECT outbox pendiente FOR UPDATE</text>
+<line x1="990" y1="508" x2="1170" y2="508" stroke="#333" stroke-width="1.5"/>
+<polygon points="1170.0,508.0 1159.9,512.3 1159.9,503.7" fill="#333"/>
+<text x="1080.0" y="502" text-anchor="middle" font-size="12" fill="#222">publish (persistente) + confirm</text>
+<line x1="1170" y1="554" x2="1350" y2="554" stroke="#333" stroke-width="1.5"/>
+<polygon points="1350.0,554.0 1339.9,558.3 1339.9,549.7" fill="#333"/>
+<text x="1260.0" y="548" text-anchor="middle" font-size="12" fill="#222">entrega mensaje</text>
+<line x1="1350" y1="600" x2="810" y2="600" stroke="#333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polygon points="810.0,600.0 820.1,595.7 820.1,604.3" fill="#333"/>
+<text x="1080.0" y="594" text-anchor="middle" font-size="12" fill="#222">process_event: dedup por event_id</text>
+<line x1="1350" y1="646" x2="1170" y2="646" stroke="#333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polygon points="1170.0,646.0 1180.1,641.7 1180.1,650.3" fill="#333"/>
+<text x="1260.0" y="640" text-anchor="middle" font-size="12" fill="#222">ack</text>
+<text x="24" y="712" font-size="12" fill="#555">La respuesta al alumno no espera al worker. Entrega al menos una vez + consumidor idempotente = sin pérdidas ni dobles conteos.</text>
+</svg>

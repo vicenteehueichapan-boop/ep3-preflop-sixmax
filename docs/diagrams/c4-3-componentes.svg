@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="1500" height="760" fill="#ffffff"/>
+<text x="24" y="36" font-size="22" font-weight="700" fill="#0b2540">C4 · Nivel 3 · Componentes de la API (app/)</text>
+<rect x="40" y="70" width="1030" height="550" rx="10" fill="none" stroke="#7a7a7a" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="52" y="92" font-size="14" font-weight="600" fill="#555">Contenedor API (FastAPI)</text>
+<rect x="60" y="110" width="260" height="110" rx="8" fill="#85BBF0" stroke="#1f3b57" stroke-width="1"/>
+<text x="190.0" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2540">Configuración</text>
+<text x="190.0" y="154" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0b2540">[config.py · dotenv]</text>
+<text x="190.0" y="170" text-anchor="middle" font-size="12" fill="#0b2540">Valida entorno: producción</text>
+<text x="190.0" y="186" text-anchor="middle" font-size="12" fill="#0b2540">exige SageMaker+PG+RMQ</text>
+<rect x="420" y="110" width="260" height="110" rx="8" fill="#85BBF0" stroke="#1f3b57" stroke-width="1"/>
+<text x="550.0" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2540">Endpoints REST</text>
+<text x="550.0" y="154" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0b2540">[main.py · FastAPI]</text>
+<text x="550.0" y="170" text-anchor="middle" font-size="12" fill="#0b2540">/v1/analyses, /catalog,</text>
+<text x="550.0" y="186" text-anchor="middle" font-size="12" fill="#0b2540">/comparison, /dashboard,</text>
+<text x="550.0" y="202" text-anchor="middle" font-size="12" fill="#0b2540">/coach/summary, /health</text>
+<rect x="780" y="110" width="260" height="110" rx="8" fill="#85BBF0" stroke="#1f3b57" stroke-width="1"/>
+<text x="910.0" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2540">Motor de reglas</text>
+<text x="910.0" y="154" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0b2540">[policy.py]</text>
+<text x="910.0" y="170" text-anchor="middle" font-size="12" fill="#0b2540">Rangos, turnos, bote,</text>
+<text x="910.0" y="186" text-anchor="middle" font-size="12" fill="#0b2540">features(), referencia</text>
+<rect x="60" y="300" width="260" height="110" rx="8" fill="#85BBF0" stroke="#1f3b57" stroke-width="1"/>
+<text x="190.0" y="326" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2540">Seguridad</text>
+<text x="190.0" y="344" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0b2540">[main.py · PyJWT + Argon2]</text>
+<text x="190.0" y="360" text-anchor="middle" font-size="12" fill="#0b2540">Sesión invitada, OAuth2,</text>
+<text x="190.0" y="376" text-anchor="middle" font-size="12" fill="#0b2540">roles, rate limit, CSP</text>
+<rect x="420" y="300" width="260" height="110" rx="8" fill="#85BBF0" stroke="#1f3b57" stroke-width="1"/>
+<text x="550.0" y="326" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2540">Persistencia</text>
+<text x="550.0" y="344" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0b2540">[db.py · SQLAlchemy 2]</text>
+<text x="550.0" y="360" text-anchor="middle" font-size="12" fill="#0b2540">Modelos ORM, outbox,</text>
+<text x="550.0" y="376" text-anchor="middle" font-size="12" fill="#0b2540">process_event idempotente</text>
+<rect x="780" y="300" width="260" height="110" rx="8" fill="#85BBF0" stroke="#1f3b57" stroke-width="1"/>
+<text x="910.0" y="326" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2540">Adaptador de inferencia</text>
+<text x="910.0" y="344" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0b2540">[inference.py]</text>
+<text x="910.0" y="360" text-anchor="middle" font-size="12" fill="#0b2540">SageMaker | HTTP | Local</text>
+<text x="910.0" y="376" text-anchor="middle" font-size="12" fill="#0b2540">+ validación de salida</text>
+<rect x="1150" y="300" width="290" height="110" rx="8" fill="#FF9900" stroke="#1f3b57" stroke-width="1"/>
+<text x="1295.0" y="326" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b1b">SageMaker / contenedor</text>
+<text x="1295.0" y="344" text-anchor="middle" font-size="11.5" font-style="italic" fill="#1b1b1b">[serve.py + model.py]</text>
+<text x="1295.0" y="360" text-anchor="middle" font-size="12" fill="#1b1b1b">Predictor PyTorch con</text>
+<text x="1295.0" y="376" text-anchor="middle" font-size="12" fill="#1b1b1b">verificación SHA-256</text>
+<rect x="60" y="490" width="260" height="100" rx="8" fill="#85BBF0" stroke="#1f3b57" stroke-width="1"/>
+<text x="190.0" y="516" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2540">Métricas</text>
+<text x="190.0" y="534" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0b2540">[metrics.py · prometheus_client]</text>
+<text x="190.0" y="550" text-anchor="middle" font-size="12" fill="#0b2540">HTTP, inferencia,</text>
+<text x="190.0" y="566" text-anchor="middle" font-size="12" fill="#0b2540">negocio, dependencias</text>
+<rect x="420" y="490" width="260" height="100" rx="8" fill="#85BBF0" stroke="#1f3b57" stroke-width="1"/>
+<text x="550.0" y="516" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2540">Mensajería</text>
+<text x="550.0" y="534" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0b2540">[events.py · pika]</text>
+<text x="550.0" y="550" text-anchor="middle" font-size="12" fill="#0b2540">Publicador y worker</text>
+<text x="550.0" y="566" text-anchor="middle" font-size="12" fill="#0b2540">con reintentos</text>
+<rect x="1150" y="490" width="290" height="100" rx="8" fill="#2E7D6B" stroke="#1f3b57" stroke-width="1"/>
+<text x="1295.0" y="516" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">PostgreSQL</text>
+<text x="1295.0" y="534" text-anchor="middle" font-size="11.5" font-style="italic" fill="#ffffff">[Base de datos]</text>
+<line x1="420.0" y1="165.0" x2="320.0" y2="165.0" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4"/>
+<polygon points="320.0,165.0 330.1,160.7 330.1,169.3" fill="#555"/>
+<rect x="339.4" y="156.0" width="61.2" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="370.0" y="169.0" text-anchor="middle" font-size="11.5" fill="#333">Settings</text>
+<line x1="680.0" y1="165.0" x2="780.0" y2="165.0" stroke="#555" stroke-width="1.6"/>
+<polygon points="780.0,165.0 769.9,169.3 769.9,160.7" fill="#555"/>
+<rect x="689.8" y="156.0" width="80.4" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="730.0" y="169.0" text-anchor="middle" font-size="11.5" fill="#333">state_for()</text>
+<line x1="445.8" y1="220.0" x2="294.2" y2="300.0" stroke="#555" stroke-width="1.6"/>
+<polygon points="294.2,300.0 301.2,291.5 305.2,299.1" fill="#555"/>
+<rect x="297.8" y="251.0" width="144.4" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="370.0" y="264.0" text-anchor="middle" font-size="11.5" fill="#333">Depends(current_user)</text>
+<line x1="550.0" y1="220.0" x2="550.0" y2="300.0" stroke="#555" stroke-width="1.6"/>
+<polygon points="550.0,300.0 545.7,289.9 554.3,289.9" fill="#555"/>
+<rect x="490.6" y="251.0" width="118.8" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="550.0" y="264.0" text-anchor="middle" font-size="11.5" fill="#333">Analysis + Outbox</text>
+<line x1="654.2" y1="220.0" x2="805.8" y2="300.0" stroke="#555" stroke-width="1.6"/>
+<polygon points="805.8,300.0 794.8,299.1 798.8,291.5" fill="#555"/>
+<rect x="702.6" y="251.0" width="54.8" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="730.0" y="264.0" text-anchor="middle" font-size="11.5" fill="#333">infer()</text>
+<line x1="1040.0" y1="355.0" x2="1150.0" y2="355.0" stroke="#555" stroke-width="1.6"/>
+<polygon points="1150.0,355.0 1139.9,359.3 1139.9,350.7" fill="#555"/>
+<rect x="1051.6" y="346.0" width="86.8" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="1095.0" y="359.0" text-anchor="middle" font-size="11.5" fill="#333">/invocations</text>
+<line x1="550.0" y1="490.0" x2="550.0" y2="410.0" stroke="#555" stroke-width="1.6"/>
+<polygon points="550.0,410.0 554.3,420.1 545.7,420.1" fill="#555"/>
+<rect x="503.4" y="441.0" width="93.2" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="550.0" y="454.0" text-anchor="middle" font-size="11.5" fill="#333">process_event</text>
+<line x1="680.0" y1="387.3" x2="1150.0" y2="504.0" stroke="#555" stroke-width="1.6"/>
+<polygon points="1150.0,504.0 1139.1,505.7 1141.2,497.4" fill="#555"/>
+<rect x="900.4" y="436.6" width="29.2" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="915.0" y="449.6" text-anchor="middle" font-size="11.5" fill="#333">SQL</text>
+<text x="24" y="744" font-size="12" fill="#555">Todos los componentes registran métricas en metrics.py. Patrones: adaptador de inferencia, outbox, consumidor idempotente, fail-fast (503).</text>
+</svg>

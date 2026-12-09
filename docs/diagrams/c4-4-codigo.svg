@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="1500" height="760" fill="#ffffff"/>
+<text x="24" y="36" font-size="22" font-weight="700" fill="#0b2540">C4 · Nivel 4 · Código: adaptadores de inferencia y modelo</text>
+<rect x="560" y="90" width="360" height="120" rx="8" fill="#F4F6F8" stroke="#1f3b57" stroke-width="1"/>
+<text x="740.0" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2540">«protocolo» Predictor</text>
+<text x="740.0" y="134" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0b2540">[predict(scenario, hand) → dict]</text>
+<text x="740.0" y="150" text-anchor="middle" font-size="12" fill="#0b2540">action, raw_action, scores,</text>
+<text x="740.0" y="166" text-anchor="middle" font-size="12" fill="#0b2540">model_version</text>
+<rect x="80" y="300" width="360" height="130" rx="8" fill="#F4F6F8" stroke="#1f3b57" stroke-width="1"/>
+<text x="260.0" y="326" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2540">SageMakerInference</text>
+<text x="260.0" y="344" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0b2540">[inference.py]</text>
+<text x="260.0" y="360" text-anchor="middle" font-size="12" fill="#0b2540">client: boto3 sagemaker-runtime</text>
+<text x="260.0" y="376" text-anchor="middle" font-size="12" fill="#0b2540">connect 3 s · read 8 s · 1 intento</text>
+<text x="260.0" y="392" text-anchor="middle" font-size="12" fill="#0b2540">predict() → InvokeEndpoint</text>
+<rect x="560" y="300" width="360" height="130" rx="8" fill="#F4F6F8" stroke="#1f3b57" stroke-width="1"/>
+<text x="740.0" y="326" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2540">HttpInference</text>
+<text x="740.0" y="344" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0b2540">[inference.py]</text>
+<text x="740.0" y="360" text-anchor="middle" font-size="12" fill="#0b2540">client: httpx (3 s / 8 s)</text>
+<text x="740.0" y="376" text-anchor="middle" font-size="12" fill="#0b2540">predict() → POST /invocations</text>
+<text x="740.0" y="392" text-anchor="middle" font-size="12" fill="#0b2540">ping() → GET /ping</text>
+<rect x="1040" y="300" width="360" height="130" rx="8" fill="#F4F6F8" stroke="#1f3b57" stroke-width="1"/>
+<text x="1220.0" y="326" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2540">LocalInference</text>
+<text x="1220.0" y="344" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0b2540">[inference.py]</text>
+<text x="1220.0" y="360" text-anchor="middle" font-size="12" fill="#0b2540">predictor: model.Predictor</text>
+<text x="1220.0" y="376" text-anchor="middle" font-size="12" fill="#0b2540">(solo desarrollo y tests)</text>
+<rect x="560" y="500" width="360" height="110" rx="8" fill="#F4F6F8" stroke="#1f3b57" stroke-width="1"/>
+<text x="740.0" y="526" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2540">validate_prediction()</text>
+<text x="740.0" y="544" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0b2540">[inference.py]</text>
+<text x="740.0" y="560" text-anchor="middle" font-size="12" fill="#0b2540">acción ∈ ACTIONS · scores finitos</text>
+<text x="740.0" y="576" text-anchor="middle" font-size="12" fill="#0b2540">en [0,1] · suma = 1 ± 0,001</text>
+<rect x="1040" y="500" width="360" height="140" rx="8" fill="#F4F6F8" stroke="#1f3b57" stroke-width="1"/>
+<text x="1220.0" y="526" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2540">model.Predictor</text>
+<text x="1220.0" y="544" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0b2540">[model.py]</text>
+<text x="1220.0" y="560" text-anchor="middle" font-size="12" fill="#0b2540">Classifier: MLP 10→32→16→3</text>
+<text x="1220.0" y="576" text-anchor="middle" font-size="12" fill="#0b2540">verifica SHA-256 de weights.json</text>
+<text x="1220.0" y="592" text-anchor="middle" font-size="12" fill="#0b2540">máscara: call solo en bb_vs_btn</text>
+<rect x="80" y="500" width="360" height="110" rx="8" fill="#F4F6F8" stroke="#1f3b57" stroke-width="1"/>
+<text x="260.0" y="526" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2540">InferenceUnavailable</text>
+<text x="260.0" y="544" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0b2540">[excepción]</text>
+<text x="260.0" y="560" text-anchor="middle" font-size="12" fill="#0b2540">→ HTTP 503 + métrica</text>
+<text x="260.0" y="576" text-anchor="middle" font-size="12" fill="#0b2540">preflop_inference_failures_total</text>
+<line x1="405.1" y1="300.0" x2="606.0" y2="210.0" stroke="#555" stroke-width="1.6"/>
+<polygon points="606.0,210.0 598.6,218.1 595.0,210.2" fill="#555"/>
+<rect x="468.6" y="246.0" width="74.0" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="505.6" y="259.0" text-anchor="middle" font-size="11.5" fill="#333">implementa</text>
+<line x1="740.0" y1="300.0" x2="740.0" y2="210.0" stroke="#555" stroke-width="1.6"/>
+<polygon points="740.0,210.0 744.3,220.1 735.7,220.1" fill="#555"/>
+<rect x="703.0" y="246.0" width="74.0" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="740.0" y="259.0" text-anchor="middle" font-size="11.5" fill="#333">implementa</text>
+<line x1="1074.9" y1="300.0" x2="874.0" y2="210.0" stroke="#555" stroke-width="1.6"/>
+<polygon points="874.0,210.0 885.0,210.2 881.4,218.1" fill="#555"/>
+<rect x="937.4" y="246.0" width="74.0" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="974.4" y="259.0" text-anchor="middle" font-size="11.5" fill="#333">implementa</text>
+<line x1="424.2" y1="430.0" x2="601.1" y2="500.0" stroke="#555" stroke-width="1.6"/>
+<polygon points="601.1,500.0 590.1,500.3 593.2,492.3" fill="#555"/>
+<rect x="498.0" y="456.0" width="29.2" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="512.6" y="469.0" text-anchor="middle" font-size="11.5" fill="#333">usa</text>
+<line x1="740.0" y1="430.0" x2="740.0" y2="500.0" stroke="#555" stroke-width="1.6"/>
+<polygon points="740.0,500.0 735.7,489.9 744.3,489.9" fill="#555"/>
+<rect x="725.4" y="456.0" width="29.2" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="740.0" y="469.0" text-anchor="middle" font-size="11.5" fill="#333">usa</text>
+<line x1="1220.0" y1="430.0" x2="1220.0" y2="500.0" stroke="#555" stroke-width="1.6"/>
+<polygon points="1220.0,500.0 1215.7,489.9 1224.3,489.9" fill="#555"/>
+<rect x="1192.6" y="456.0" width="54.8" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="1220.0" y="469.0" text-anchor="middle" font-size="11.5" fill="#333">compone</text>
+<line x1="260.0" y1="430.0" x2="260.0" y2="500.0" stroke="#555" stroke-width="1.6"/>
+<polygon points="260.0,500.0 255.7,489.9 264.3,489.9" fill="#555"/>
+<rect x="239.0" y="456.0" width="42.0" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="260.0" y="469.0" text-anchor="middle" font-size="11.5" fill="#333">lanza</text>
+<line x1="560.0" y1="555.0" x2="440.0" y2="555.0" stroke="#555" stroke-width="1.6"/>
+<polygon points="440.0,555.0 450.1,550.7 450.1,559.3" fill="#555"/>
+<rect x="479.0" y="546.0" width="42.0" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="500.0" y="559.0" text-anchor="middle" font-size="11.5" fill="#333">lanza</text>
+<text x="24" y="744" font-size="12" fill="#555">La API elige el adaptador por MODEL_BACKEND; producción solo acepta 'sagemaker' (Settings.validate).</text>
+</svg>

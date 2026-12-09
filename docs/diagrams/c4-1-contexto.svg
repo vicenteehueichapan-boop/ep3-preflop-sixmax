@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="1200" height="640" fill="#ffffff"/>
+<text x="24" y="36" font-size="22" font-weight="700" fill="#0b2540">C4 · Nivel 1 · Diagrama de contexto: Preflop Six Max</text>
+<rect x="70" y="90" width="230" height="110" rx="30" fill="#08427B" stroke="#1f3b57" stroke-width="1"/>
+<text x="185.0" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Alumno</text>
+<text x="185.0" y="134" text-anchor="middle" font-size="11.5" font-style="italic" fill="#ffffff">[Persona]</text>
+<text x="185.0" y="150" text-anchor="middle" font-size="12" fill="#ffffff">Practica decisiones preflop</text>
+<text x="185.0" y="166" text-anchor="middle" font-size="12" fill="#ffffff">y revisa su historial</text>
+<rect x="70" y="400" width="230" height="110" rx="30" fill="#08427B" stroke="#1f3b57" stroke-width="1"/>
+<text x="185.0" y="426" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Entrenador</text>
+<text x="185.0" y="444" text-anchor="middle" font-size="11.5" font-style="italic" fill="#ffffff">[Persona]</text>
+<text x="185.0" y="460" text-anchor="middle" font-size="12" fill="#ffffff">Revisa concordancia y</text>
+<text x="185.0" y="476" text-anchor="middle" font-size="12" fill="#ffffff">manos a reforzar</text>
+<rect x="470" y="240" width="280" height="130" rx="8" fill="#1168BD" stroke="#1f3b57" stroke-width="1"/>
+<text x="610.0" y="266" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Preflop Six Max</text>
+<text x="610.0" y="284" text-anchor="middle" font-size="11.5" font-style="italic" fill="#ffffff">[Sistema de software]</text>
+<text x="610.0" y="300" text-anchor="middle" font-size="12" fill="#ffffff">Recomienda fold/call/raise</text>
+<text x="610.0" y="316" text-anchor="middle" font-size="12" fill="#ffffff">con un modelo de IA</text>
+<rect x="900" y="90" width="250" height="110" rx="8" fill="#8C8C8C" stroke="#1f3b57" stroke-width="1"/>
+<text x="1025.0" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">AWS SageMaker</text>
+<text x="1025.0" y="134" text-anchor="middle" font-size="11.5" font-style="italic" fill="#ffffff">[Plataforma AIaaS]</text>
+<text x="1025.0" y="150" text-anchor="middle" font-size="12" fill="#ffffff">Hospeda el endpoint</text>
+<text x="1025.0" y="166" text-anchor="middle" font-size="12" fill="#ffffff">del modelo PyTorch</text>
+<rect x="900" y="270" width="250" height="100" rx="8" fill="#8C8C8C" stroke="#1f3b57" stroke-width="1"/>
+<text x="1025.0" y="296" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">GitHub Actions</text>
+<text x="1025.0" y="314" text-anchor="middle" font-size="11.5" font-style="italic" fill="#ffffff">[CI/CD]</text>
+<text x="1025.0" y="330" text-anchor="middle" font-size="12" fill="#ffffff">Lint, tests, build,</text>
+<text x="1025.0" y="346" text-anchor="middle" font-size="12" fill="#ffffff">escaneo y despliegue</text>
+<rect x="900" y="430" width="250" height="100" rx="8" fill="#8C8C8C" stroke="#1f3b57" stroke-width="1"/>
+<text x="1025.0" y="456" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Amazon CloudWatch</text>
+<text x="1025.0" y="474" text-anchor="middle" font-size="11.5" font-style="italic" fill="#ffffff">[Observabilidad AWS]</text>
+<text x="1025.0" y="490" text-anchor="middle" font-size="12" fill="#ffffff">Logs y métricas</text>
+<text x="1025.0" y="506" text-anchor="middle" font-size="12" fill="#ffffff">del endpoint</text>
+<line x1="300.0" y1="188.3" x2="470.0" y2="252.3" stroke="#555" stroke-width="1.6"/>
+<polygon points="470.0,252.3 459.0,252.7 462.0,244.7" fill="#555"/>
+<rect x="303.2" y="204.3" width="163.6" height="34" fill="#ffffff" opacity="0.92"/>
+<text x="385.0" y="217.3" text-anchor="middle" font-size="11.5" fill="#333">Elige cartas y situación</text>
+<text x="385.0" y="233.3" text-anchor="middle" font-size="11.5" fill="#333">[HTTPS]</text>
+<line x1="300.0" y1="414.4" x2="470.0" y2="354.4" stroke="#555" stroke-width="1.6"/>
+<polygon points="470.0,354.4 461.9,361.8 459.0,353.7" fill="#555"/>
+<rect x="300.0" y="368.4" width="170.0" height="34" fill="#ffffff" opacity="0.92"/>
+<text x="385.0" y="381.4" text-anchor="middle" font-size="11.5" fill="#333">Consulta resumen agregado</text>
+<text x="385.0" y="397.4" text-anchor="middle" font-size="11.5" fill="#333">[HTTPS + JWT rol coach]</text>
+<line x1="750.0" y1="251.0" x2="900.0" y2="193.2" stroke="#555" stroke-width="1.6"/>
+<polygon points="900.0,193.2 892.1,200.8 889.0,192.8" fill="#555"/>
+<rect x="759.2" y="206.1" width="131.6" height="34" fill="#ffffff" opacity="0.92"/>
+<text x="825.0" y="219.1" text-anchor="middle" font-size="11.5" fill="#333">Invoca el modelo</text>
+<text x="825.0" y="235.1" text-anchor="middle" font-size="11.5" fill="#333">[HTTPS + IAM SigV4]</text>
+<line x1="900.0" y1="315.5" x2="750.0" y2="310.1" stroke="#555" stroke-width="1.6"/>
+<polygon points="750.0,310.1 760.3,306.1 760.0,314.7" fill="#555"/>
+<rect x="740.0" y="296.8" width="170.0" height="34" fill="#ffffff" opacity="0.92"/>
+<text x="825.0" y="309.8" text-anchor="middle" font-size="11.5" fill="#333">Despliega versión probada</text>
+<text x="825.0" y="325.8" text-anchor="middle" font-size="11.5" fill="#333">[runner self-hosted]</text>
+<line x1="750.0" y1="364.0" x2="906.4" y2="430.0" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4"/>
+<polygon points="906.4,430.0 895.4,430.0 898.8,422.1" fill="#555"/>
+<rect x="775.2" y="388.0" width="106.0" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="828.2" y="401.0" text-anchor="middle" font-size="11.5" fill="#333">Envía logs JSON</text>
+<text x="24" y="624" font-size="12" fill="#555">Alcance: academia de póker, 6 situaciones preflop a 100 BB. Política didáctica propia (no GTO).</text>
+</svg>
