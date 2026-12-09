@@ -1,0 +1,82 @@
+{
+  "executed_at": "2026-12-09T22:00:42+00:00",
+  "steps": [
+    {
+      "step": "02",
+      "marker": "datos",
+      "title": "Calidad de datos",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 6.782,
+      "passed": true
+    },
+    {
+      "step": "03",
+      "marker": "unitarias",
+      "title": "Pruebas unitarias",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 5.122,
+      "passed": true
+    },
+    {
+      "step": "04",
+      "marker": "modelo",
+      "title": "Validación del modelo",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 4.61,
+      "passed": true
+    },
+    {
+      "step": "05",
+      "marker": "integracion",
+      "title": "Pruebas de integración",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 8.016,
+      "passed": true
+    },
+    {
+      "step": "06",
+      "marker": "funcionales",
+      "title": "Pruebas funcionales / E2E / contrato",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 6.991,
+      "passed": true
+    },
+    {
+      "step": "08",
+      "marker": "seguridad",
+      "title": "Pruebas de seguridad (autenticación, autorización, límites)",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 7.773,
+      "passed": true
+    },
+    {
+      "step": "09",
+      "marker": "resiliencia",
+      "title": "Pruebas de resiliencia (fallos controlados)",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 6.416,
+      "passed": true
+    }
+  ]
+}

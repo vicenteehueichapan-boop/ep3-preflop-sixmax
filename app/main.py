@@ -25,6 +25,23 @@ from app.inference import HttpInference, InferenceUnavailable, LocalInference, S
 from app.policy import ROOT, expected_actions, policy, reference, state_for
 
 log = logging.getLogger("preflop")
+
+# Cabeceras de seguridad en la propia app (defensa en profundidad: no depender solo de Nginx).
+APP_CSP = ("default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; "
+           "font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; "
+           "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'")
+# Swagger UI de FastAPI carga sus recursos desde jsDelivr y usa un script en línea.
+DOCS_CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+            "style-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: https://fastapi.tiangolo.com; "
+            "frame-ancestors 'none'; object-src 'none'")
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "same-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
+}
 hasher = PasswordHasher()
 oauth = OAuth2PasswordBearer(tokenUrl="/v1/auth/token", auto_error=False)
 
@@ -120,8 +137,8 @@ def create_app(settings=None, predictor=None):
         observe_request(request, response.status_code, time.perf_counter() - started)
         elapsed = (time.perf_counter() - started) * 1000
         response.headers["X-Request-ID"] = request.state.request_id
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["Referrer-Policy"] = "same-origin"
+        response.headers.update(SECURITY_HEADERS)
+        response.headers["Content-Security-Policy"] = DOCS_CSP if request.url.path in {"/docs", "/docs/oauth2-redirect"} else APP_CSP
         response.headers["Cache-Control"] = "no-store" if request.url.path.startswith("/v1/") else "no-cache"
         log.info(json.dumps({"request_id": request.state.request_id, "path": request.url.path, "status": response.status_code, "latency_ms": round(elapsed, 3)}))
         return response

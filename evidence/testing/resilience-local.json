@@ -1,0 +1,26 @@
+{
+  "environment": "Docker local",
+  "results": [
+    {
+      "scenario": "worker detenido",
+      "analysis_status": [
+        201,
+        201,
+        201
+      ],
+      "processed_while_down": 0,
+      "caught_up_after_restart": true,
+      "processed_final": 3,
+      "passed": true
+    },
+    {
+      "scenario": "modelo detenido",
+      "analysis_status_down": 503,
+      "ready_status_down": 503,
+      "recovered": true,
+      "analysis_status_after": 201,
+      "no_fabricated_analysis": true,
+      "passed": true
+    }
+  ]
+}

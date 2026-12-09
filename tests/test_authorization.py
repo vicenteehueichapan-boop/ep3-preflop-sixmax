@@ -56,3 +56,13 @@ def test_coach_sees_aggregates_across_students(coach_client):
 def test_coach_account_absent_without_password(client):
     response = client.post('/v1/auth/token', data={'username': 'entrenador', 'password': 'cualquier-clave-123'})
     assert response.status_code == 401
+
+
+def test_security_headers_on_app_and_docs(client):
+    page = client.get('/health/live')
+    assert page.headers['X-Frame-Options'] == 'DENY'
+    assert "frame-ancestors 'none'" in page.headers['Content-Security-Policy']
+    assert "'unsafe-inline'" not in page.headers['Content-Security-Policy']
+    assert 'camera=()' in page.headers['Permissions-Policy']
+    docs = client.get('/docs')
+    assert 'cdn.jsdelivr.net' in docs.headers['Content-Security-Policy']
