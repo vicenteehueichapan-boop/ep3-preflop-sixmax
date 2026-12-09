@@ -7,6 +7,7 @@ import time
 import pika
 from sqlalchemy import select
 
+from app import metrics
 from app.config import Settings
 from app.db import Outbox, database, process_event
 
@@ -36,7 +37,9 @@ def publish_pending(sessions, channel):
                 body=json.dumps({"event_id": item.id, "analysis_id": item.analysis_id}),
                 properties=pika.BasicProperties(delivery_mode=2, content_type="application/json", message_id=item.id))
             item.published = True
-        return len(items)
+    # Solo se cuentan tras el commit: un rollback no debe inflar la métrica.
+    metrics.EVENTS_PUBLISHED.inc(len(items))
+    return len(items)
 
 
 def callback(sessions, channel, method, properties, body):
@@ -47,6 +50,7 @@ def callback(sessions, channel, method, properties, body):
         with sessions.begin() as session:
             changed = process_event(session, event_id)
         channel.basic_ack(method.delivery_tag)
+        metrics.EVENTS_PROCESSED.labels("processed" if changed else "duplicate").inc()
         log.info(json.dumps({"event_id": event_id, "processed": changed}))
     except Exception as exc:
         retry = False
@@ -58,6 +62,7 @@ def callback(sessions, channel, method, properties, body):
                     item.last_error = type(exc).__name__
                     retry = item.attempts < 3
         channel.basic_nack(method.delivery_tag, requeue=retry)
+        metrics.EVENTS_PROCESSED.labels("retry" if retry else "dead_letter").inc()
         log.warning(json.dumps({"event_id": event_id, "retry": retry, "error": type(exc).__name__}))
 
 
@@ -67,6 +72,7 @@ def main():
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     settings = Settings.from_env()
+    metrics.start_metrics_server()
     _, sessions = database(settings.database_url)
     while True:
         connection = None

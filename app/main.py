@@ -21,6 +21,7 @@ from sqlalchemy import func, select, text
 
 from app.config import Settings
 from app.db import Analysis, Outbox, ProcessedEvent, User, database, process_event
+from app import metrics
 from app.inference import InferenceUnavailable, LocalInference, SageMakerInference
 from app.policy import ROOT, ACTIONS, expected_actions, policy, reference, state_for
 
@@ -74,7 +75,12 @@ def create_app(settings=None, predictor=None):
     limiter = SlidingRateLimit()
     @asynccontextmanager
     async def lifespan(_):
+        stop = threading.Event()
+        if metrics.start_metrics_server():
+            # Mantiene preflop_dependency_up al día aunque nadie consulte /health/ready.
+            threading.Thread(target=watch_dependencies, args=(stop,), daemon=True).start()
         yield
+        stop.set()
         engine.dispose()
     app = FastAPI(title="Preflop Six Max API", version="1.1.1", lifespan=lifespan,
         description="Entrenador de politica didactica. No GTO. Sesion invitada automatica, OAuth2 para clientes REST e historial aislado.")
@@ -82,11 +88,33 @@ def create_app(settings=None, predictor=None):
     app.state.predictor, app.state.settings = predictor, settings
     app.state.limiter = limiter
 
+    def observe_request(request, status, seconds):
+        # Plantilla de ruta (p. ej. /v1/analyses/{analysis_id}) para no crear una serie por ID.
+        route = getattr(request.scope.get("route"), "path", "unmatched")
+        metrics.HTTP_REQUESTS.labels(request.method, route, str(status)).inc()
+        metrics.HTTP_LATENCY.labels(request.method, route).observe(seconds)
+
+    def infer(scenario, hand):
+        backend = settings.model_backend
+        started = time.perf_counter()
+        try:
+            return app.state.predictor.predict(scenario, hand)
+        except InferenceUnavailable:
+            metrics.INFERENCE_FAILURES.labels(backend).inc()
+            raise
+        finally:
+            metrics.INFERENCE_LATENCY.labels(backend).observe(time.perf_counter() - started)
+
     @app.middleware("http")
     async def request_logging(request: Request, call_next):
         started = time.perf_counter()
         request.state.request_id = str(uuid.uuid4())
-        response = await call_next(request)
+        try:
+            response = await call_next(request)
+        except Exception:
+            observe_request(request, 500, time.perf_counter() - started)
+            raise
+        observe_request(request, response.status_code, time.perf_counter() - started)
         elapsed = (time.perf_counter() - started) * 1000
         response.headers["X-Request-ID"] = request.state.request_id
         response.headers["X-Content-Type-Options"] = "nosniff"
@@ -181,7 +209,7 @@ def create_app(settings=None, predictor=None):
             raise HTTPException(422, str(exc)) from exc
         started = time.perf_counter()
         try:
-            result = app.state.predictor.predict(body.scenario, state["hand"])
+            result = infer(body.scenario, state["hand"])
         except InferenceUnavailable as exc:
             log.warning(json.dumps({"request_id": request.state.request_id, "error": "inference_unavailable"}))
             raise HTTPException(503, str(exc)) from exc
@@ -210,6 +238,7 @@ def create_app(settings=None, predictor=None):
             if settings.event_transport == "local":
                 process_event(session, event_id)
                 session.get(Outbox, event_id).published = True
+        metrics.PREDICTIONS.labels(body.scenario, action, str(action == ref).lower()).inc()
         return payload
 
     @app.get("/v1/analyses/{analysis_id}")
@@ -229,7 +258,7 @@ def create_app(settings=None, predictor=None):
             raise HTTPException(422, str(exc)) from exc
         try:
             return {"hand": hand, "comparisons": [{"scenario": s, "label": n["label"],
-                **app.state.predictor.predict(s, hand), "reference_action": reference(s, hand)} for s, n in policy()["scenarios"].items()]}
+                **infer(s, hand), "reference_action": reference(s, hand)} for s, n in policy()["scenarios"].items()]}
         except InferenceUnavailable as exc:
             raise HTTPException(503, str(exc)) from exc
 
@@ -249,25 +278,48 @@ def create_app(settings=None, predictor=None):
     def live():
         return {"status": "alive", "environment": settings.environment}
 
+    def check_database():
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+
+    def check_model():
+        import boto3
+        response = boto3.client("sagemaker", region_name=settings.aws_region).describe_endpoint(EndpointName=settings.endpoint_name)
+        serving = response["EndpointStatus"] in {"InService", "Updating"}
+        capacity = any(v.get("CurrentInstanceCount", 0) > 0 for v in response.get("ProductionVariants", []))
+        if not serving or not capacity:
+            raise RuntimeError("Modelo no disponible")
+
+    def check_broker():
+        import pika
+        pika.BlockingConnection(pika.URLParameters(settings.rabbit_url)).close()
+
+    def refresh_dependencies():
+        checks = {"database": check_database}
+        if settings.model_backend == "sagemaker":
+            checks["sagemaker"] = check_model
+        if settings.event_transport == "rabbitmq":
+            checks["rabbitmq"] = check_broker
+        healthy = True
+        for name, check in checks.items():
+            try:
+                check()
+                metrics.DEPENDENCY_UP.labels(name).set(1)
+            except Exception:
+                metrics.DEPENDENCY_UP.labels(name).set(0)
+                healthy = False
+        return healthy
+
+    def watch_dependencies(stop, interval=30):
+        while not stop.wait(interval):
+            refresh_dependencies()
+
     @app.get("/health/ready")
     def ready():
-        try:
-            with engine.connect() as conn:
-                conn.execute(text("SELECT 1"))
-            if settings.model_backend == "sagemaker":
-                import boto3
-                response = boto3.client("sagemaker", region_name=settings.aws_region).describe_endpoint(EndpointName=settings.endpoint_name)
-                serving = response["EndpointStatus"] in {"InService", "Updating"}
-                capacity = any(v.get("CurrentInstanceCount", 0) > 0 for v in response.get("ProductionVariants", []))
-                if not serving or not capacity:
-                    raise RuntimeError("Modelo no disponible")
-            if settings.event_transport == "rabbitmq":
-                import pika
-                conn = pika.BlockingConnection(pika.URLParameters(settings.rabbit_url))
-                conn.close()
-            return {"status": "ready", "model_backend": settings.model_backend, "events": settings.event_transport}
-        except Exception:
+        if not refresh_dependencies():
+            # El detalle por dependencia queda en Prometheus, no se expone al público.
             return JSONResponse({"status": "not_ready"}, status_code=503)
+        return {"status": "ready", "model_backend": settings.model_backend, "events": settings.event_transport}
 
     dist = ROOT / "frontend/dist"
     if dist.exists():

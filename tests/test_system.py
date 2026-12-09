@@ -2,24 +2,14 @@ import json
 from pathlib import Path
 
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
 from app.config import Settings
 from app.db import Analysis, Outbox, ProcessedEvent, User, process_event
 from app.inference import InferenceUnavailable, validate_prediction
-from app.main import create_app, hasher
+from app.main import hasher
 from app.model import Predictor
 from app.policy import ROOT, all_hands, canonical_cards, expected_actions, expand_range, reference, state_for
-
-
-@pytest.fixture
-def client(tmp_path):
-    settings = Settings(database_url='sqlite:///' + str(tmp_path/'test.db'), jwt_secret='test-secret-'*5,
-        demo_password='testing-password-12345', rate_limit=1000)
-    app = create_app(settings)
-    with TestClient(app) as c:
-        yield c
 
 
 def auth(client, username='alumno', password='testing-password-12345'):
