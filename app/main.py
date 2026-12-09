@@ -21,7 +21,7 @@ from sqlalchemy import func, select, text
 from app.config import Settings
 from app.db import Analysis, Outbox, ProcessedEvent, User, database, process_event
 from app import metrics
-from app.inference import InferenceUnavailable, LocalInference, SageMakerInference
+from app.inference import HttpInference, InferenceUnavailable, LocalInference, SageMakerInference
 from app.policy import ROOT, expected_actions, policy, reference, state_for
 
 log = logging.getLogger("preflop")
@@ -70,7 +70,8 @@ def create_app(settings=None, predictor=None):
     with sessions.begin() as session:
         if not session.get(User, settings.demo_username):
             session.add(User(id=settings.demo_username, password_hash=hasher.hash(settings.demo_password)))
-    predictor = predictor or (LocalInference() if settings.model_backend == "local" else SageMakerInference(settings))
+    backends = {"local": lambda: LocalInference(), "sagemaker": lambda: SageMakerInference(settings), "http": lambda: HttpInference(settings)}
+    predictor = predictor or backends[settings.model_backend]()
     limiter = SlidingRateLimit()
     @asynccontextmanager
     async def lifespan(_):
@@ -297,6 +298,8 @@ def create_app(settings=None, predictor=None):
         checks = {"database": check_database}
         if settings.model_backend == "sagemaker":
             checks["sagemaker"] = check_model
+        elif settings.model_backend == "http":
+            checks["model"] = lambda: app.state.predictor.ping()
         if settings.event_transport == "rabbitmq":
             checks["rabbitmq"] = check_broker
         healthy = True

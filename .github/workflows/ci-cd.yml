@@ -94,7 +94,9 @@ jobs:
       - name: Validar docker compose
         run: |
           touch .env
-          GRAFANA_ADMIN_PASSWORD=ci AWS_DEFAULT_REGION=us-east-1 DB_PASSWORD=ci RABBIT_PASSWORD=ci docker compose config -q
+          export GRAFANA_ADMIN_PASSWORD=ci AWS_DEFAULT_REGION=us-east-1 DB_PASSWORD=ci RABBIT_PASSWORD=ci
+          docker compose config -q
+          docker compose -f compose.yaml -f compose.local.yaml config -q
       - name: Trivy (vulnerabilidades críticas corregibles en la imagen API)
         uses: aquasecurity/trivy-action@0.28.0
         with:

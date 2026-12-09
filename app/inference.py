@@ -26,6 +26,31 @@ class LocalInference:
         return validate_prediction(self.predictor.predict(scenario, hand))
 
 
+class HttpInference:
+    """Invoca el mismo contenedor de inferencia de SageMaker por HTTP (/invocations).
+
+    Se usa en desarrollo local con Docker Compose para probar la imagen real sin AWS.
+    """
+
+    def __init__(self, settings, transport=None):
+        import httpx
+        self.url = settings.model_url.rstrip("/")
+        self.client = httpx.Client(timeout=httpx.Timeout(8.0, connect=3.0), transport=transport)
+
+    def predict(self, scenario, hand):
+        try:
+            reply = self.client.post(self.url + "/invocations", json={"scenario": scenario, "hand": hand})
+            reply.raise_for_status()
+            return validate_prediction(reply.json())
+        except InferenceUnavailable:
+            raise
+        except Exception as exc:
+            raise InferenceUnavailable("El servicio de inferencia no esta disponible; intenta nuevamente.") from exc
+
+    def ping(self):
+        self.client.get(self.url + "/ping").raise_for_status()
+
+
 class SageMakerInference:
     def __init__(self, settings):
         import boto3

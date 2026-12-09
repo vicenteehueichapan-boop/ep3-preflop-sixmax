@@ -1,0 +1,40 @@
+# Desarrollo local con Docker Desktop, sin AWS:
+#   docker compose -f compose.yaml -f compose.local.yaml up -d --build
+# Mismo stack que producción, salvo: logs a archivo local en vez de CloudWatch y el
+# modelo se sirve con la MISMA imagen de inferencia de SageMaker (POST /invocations).
+x-local-logging: &local-logging
+  logging: !override
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+
+x-local-app-env: &local-app-env
+  APP_ENV: development
+  METRICS_PORT: "9100"
+  MODEL_BACKEND: http
+  MODEL_URL: http://inference:8080
+  EVENT_TRANSPORT: rabbitmq
+  DATABASE_URL: postgresql+psycopg://preflop:${DB_PASSWORD}@postgres/preflop
+  RABBIT_URL: amqp://preflop:${RABBIT_PASSWORD}@rabbitmq:5672/%2F
+
+services:
+  inference:
+    image: preflop-inference:local
+    build: {context: ., target: inference}
+    environment: {MODEL_DIR: /opt/ml/model}
+    volumes:
+      - ./artifacts/metadata.json:/opt/ml/model/metadata.json:ro
+      - ./artifacts/weights.json:/opt/ml/model/weights.json:ro
+    restart: unless-stopped
+  api:
+    <<: *local-logging
+    environment: *local-app-env
+    depends_on:
+      postgres: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+      inference: {condition: service_started}
+  publisher:
+    <<: *local-logging
+    environment: *local-app-env
+  worker:
+    <<: *local-logging
+    environment: *local-app-env
