@@ -25,7 +25,7 @@ STEPS = {
         "test_policy_known_decisions", "test_normalization_and_suit_equivalence", "test_duplicate_cards_rejected",
         "test_invalid_cards_rejected", "test_pot_and_bb_contribution", "test_open_sb_pot", "test_out_of_turn_rejected",
         "test_unsupported_bb_walk_rejected", "test_invalid_model_scores_rejected", "test_production_rejects_local_substitutions",
-        "test_http_inference_backend_uses_sagemaker_contract"],
+        "test_http_inference_backend_uses_sagemaker_contract", "test_sagemaker_container_ping_and_invocations"],
     "modelo": [
         "test_trained_model_and_metrics", "test_model_beats_baseline_on_held_out_test",
         "test_model_artifact_integrity_and_version", "test_model_never_returns_call_outside_bb_defense"],
