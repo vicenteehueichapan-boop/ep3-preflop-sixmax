@@ -2,10 +2,35 @@
 
 **Entrenador de decisiones preflop para una academia de póker, con inferencia en AWS SageMaker.**
 
-Evaluación Parcial 3 · ITY1102 Arquitectura de Sistemas de Inteligencia Artificial · Duoc UC
-Autor: Vicente Hueichapan · Entrega individual · Noviembre de 2026
+Evaluación Final Transversal (versión final del proyecto de EP3) · ITY1102 Arquitectura de Sistemas de Inteligencia Artificial · Duoc UC
+Autor: Vicente Hueichapan · Entrega individual · Diciembre de 2026
 
-PyTorch · FastAPI · React · PostgreSQL · RabbitMQ · Docker · AWS (SageMaker, EC2, S3, ECR, CloudWatch)
+PyTorch · FastAPI · React · PostgreSQL · RabbitMQ · Docker · Prometheus · Grafana · GitHub Actions · AWS (SageMaker, EC2, S3, ECR, CloudWatch)
+
+[![ci-cd](https://github.com/vicenteehueichapan-boop/ep3-preflop-sixmax/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/vicenteehueichapan-boop/ep3-preflop-sixmax/actions/workflows/ci-cd.yml)
+
+## Novedades de la EFT
+
+| Requisito de la EFT | Implementación | Dónde |
+|---|---|---|
+| Documentación arc42 completa + C4 en 4 niveles | 12 secciones arc42, 8 ADR, capacidad, costos y riesgos; diagramas generados desde código | [docs/ARC42_EFT.md](docs/ARC42_EFT.md), [docs/diagrams/](docs/diagrams/) |
+| CI/CD (build, test, deploy) | GitHub Actions: lint, SAST, SCA, 54 pruebas con cobertura, build, Trivy y deploy en la EC2 con rollback | [.github/workflows/ci-cd.yml](.github/workflows/ci-cd.yml) |
+| Monitoreo con Prometheus + Grafana | Métricas de API, modelo, negocio y eventos; dashboard de 19 paneles; 7 alertas | [infra/monitoring/](infra/monitoring/), [app/metrics.py](app/metrics.py) |
+| Autenticación y autorización | JWT + rol entrenador (`/v1/coach/summary`, 403 para alumnos); cabeceras de seguridad (CSP) | [app/main.py](app/main.py), [tests/test_authorization.py](tests/test_authorization.py) |
+| Testing integral en 10 pasos | Pruebas trazadas por paso, carga, ZAP, resiliencia y regresión en CI | [docs/TESTING_10_PASOS.md](docs/TESTING_10_PASOS.md), [evidence/](evidence/) |
+| Mejora empresarial | Impacto, optimizaciones medidas y hoja de ruta | [docs/MEJORA_EMPRESARIAL.md](docs/MEJORA_EMPRESARIAL.md) |
+| Ejecución sin AWS | Stack completo en Docker con la misma imagen de inferencia de SageMaker | `compose.local.yaml` |
+
+**Levantar todo localmente (Docker Desktop):**
+
+```powershell
+python scripts/setup_local.py; python scripts/setup_docker_local.py
+docker compose -f compose.yaml -f compose.local.yaml up -d --build
+```
+
+Mesa: http://127.0.0.1:8000 · Swagger: http://127.0.0.1:8000/docs · Grafana: http://127.0.0.1:3000/grafana/ (usuario `admin`; la clave está en `.env`).
+
+**Testing por pasos:** `python scripts/run_test_steps.py` · **Resiliencia:** `python scripts/resilience_local.py` · **Carga:** `locust -f locustfile.py --host http://127.0.0.1:8000`
 
 ---
 
