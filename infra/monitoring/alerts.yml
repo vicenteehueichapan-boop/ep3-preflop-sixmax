@@ -1,0 +1,45 @@
+# Umbrales: crítica si error > 5 % o p95 > 1,5 s; advertencia entre 3-5 % o 0,8-1,5 s.
+groups:
+  - name: preflop
+    rules:
+      - record: preflop:http_error_ratio:5m
+        expr: |
+          sum(rate(preflop_http_requests_total{status=~"5.."}[5m]))
+          / clamp_min(sum(rate(preflop_http_requests_total[5m])), 1e-9)
+      - record: preflop:http_latency_p95:5m
+        expr: histogram_quantile(0.95, sum by (le) (rate(preflop_http_request_duration_seconds_bucket[5m])))
+
+      - alert: ErrorRateCritical
+        expr: preflop:http_error_ratio:5m > 0.05
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "Más del 5 % de respuestas 5xx en 5 minutos"}
+      - alert: ErrorRateWarning
+        expr: preflop:http_error_ratio:5m > 0.03 and preflop:http_error_ratio:5m <= 0.05
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Entre 3 % y 5 % de respuestas 5xx"}
+      - alert: LatencyP95Critical
+        expr: preflop:http_latency_p95:5m > 1.5
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "Latencia p95 sobre 1,5 s"}
+      - alert: LatencyP95Warning
+        expr: preflop:http_latency_p95:5m > 0.8 and preflop:http_latency_p95:5m <= 1.5
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Latencia p95 entre 0,8 y 1,5 s"}
+      - alert: DependencyDown
+        expr: preflop_dependency_up == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Dependencia {{ $labels.dependency }} no disponible"}
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "El servicio {{ $labels.job }} no responde a Prometheus"}
+      - alert: EventsDeadLettered
+        expr: increase(preflop_events_processed_total{result="dead_letter"}[15m]) > 0
+        labels: {severity: warning}
+        annotations: {summary: "Eventos enviados a la cola de descarte"}

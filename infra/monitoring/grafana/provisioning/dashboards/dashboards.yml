@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: preflop
+    folder: Preflop Six Max
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    options:
+      path: /etc/grafana/dashboards

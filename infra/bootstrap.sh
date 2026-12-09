@@ -28,7 +28,8 @@ values={'APP_ENV':'production','MODEL_BACKEND':'sagemaker','EVENT_TRANSPORT':'ra
  'DATABASE_URL':'postgresql+psycopg://preflop:'+db+'@postgres/preflop',
  'DB_PASSWORD':db,'RABBIT_PASSWORD':rabbit,'RABBIT_URL':'amqp://preflop:'+rabbit+'@rabbitmq:5672/%2F',
  'JWT_SECRET':secrets.token_hex(32),'DEMO_USERNAME':'alumno','DEMO_PASSWORD':secrets.token_urlsafe(16),
- 'SAGEMAKER_ENDPOINT':'ep3-preflop','AWS_DEFAULT_REGION':os.environ['AWS_DEFAULT_REGION'],'RATE_LIMIT_PER_MINUTE':'120'}
+ 'SAGEMAKER_ENDPOINT':'ep3-preflop','AWS_DEFAULT_REGION':os.environ['AWS_DEFAULT_REGION'],'RATE_LIMIT_PER_MINUTE':'120',
+ 'GRAFANA_ADMIN_PASSWORD':secrets.token_urlsafe(18)}
 with open('.env','x') as f:
  for k,v in values.items(): f.write(k+'='+v+'\n')
 os.chmod('.env',0o600)
@@ -51,6 +52,7 @@ systemctl enable --now nginx
 certbot certonly --non-interactive --agree-tos --register-unsafely-without-email --webroot --webroot-path /var/www/acme --preferred-profile shortlived --ip-address '__PUBLIC_IP__'
 cat > /etc/nginx/conf.d/ep3-preflop.conf <<'NGINX'
 limit_req_zone $binary_remote_addr zone=ep3_login:10m rate=10r/m;
+map $http_upgrade $connection_upgrade { default upgrade; '' close; }
 server {
  listen 80 default_server; server_name _;
  location /.well-known/acme-challenge/ { root /var/www/acme; }
@@ -69,6 +71,14 @@ server {
   limit_req_status 429;
   proxy_pass http://127.0.0.1:8000;
   proxy_set_header Host $host;
+ }
+ location /grafana/ {
+  proxy_pass http://127.0.0.1:3000;
+  proxy_set_header Host $host;
+  proxy_set_header X-Forwarded-Proto https;
+  proxy_http_version 1.1;
+  proxy_set_header Upgrade $http_upgrade;
+  proxy_set_header Connection $connection_upgrade;
  }
  location / {
   proxy_pass http://127.0.0.1:8000;

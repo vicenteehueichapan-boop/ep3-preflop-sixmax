@@ -4,6 +4,7 @@ services:
     image: ep3-preflop-api:1
     build: {context: ., target: api}
     env_file: .env
+    environment: {METRICS_PORT: "9100"}
     restart: unless-stopped
     ports: ["127.0.0.1:8000:8000"]
     depends_on:
@@ -19,6 +20,7 @@ services:
   publisher:
     image: ep3-preflop-api:1
     env_file: .env
+    environment: {METRICS_PORT: "9100"}
     command: ["python", "-m", "app.events", "publisher"]
     healthcheck: {disable: true}
     restart: unless-stopped
@@ -29,6 +31,7 @@ services:
   worker:
     image: ep3-preflop-api:1
     env_file: .env
+    environment: {METRICS_PORT: "9100"}
     command: ["python", "-m", "app.events", "worker"]
     healthcheck: {disable: true}
     restart: unless-stopped
@@ -53,6 +56,41 @@ services:
     volumes: ["rabbitdata:/var/lib/rabbitmq"]
     restart: unless-stopped
     healthcheck: {test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"], interval: 10s, timeout: 5s, retries: 20}
+  # Observabilidad: Prometheus y node-exporter solo en la red privada; Grafana solo en
+  # localhost, publicado por Nginx en /grafana/ con TLS y login propio.
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=7d"]
+    volumes:
+      - ./infra/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - promdata:/prometheus
+    restart: unless-stopped
+  node-exporter:
+    image: prom/node-exporter:v1.9.1
+    command: ["--path.rootfs=/host"]
+    pid: host
+    volumes: ["/:/host:ro,rslave"]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:12.1.1
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Define GRAFANA_ADMIN_PASSWORD en .env}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_ROOT_URL: "%(protocol)s://%(domain)s/grafana/"
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./infra/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/monitoring/grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafanadata:/var/lib/grafana
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [prometheus]
+    restart: unless-stopped
 volumes:
   pgdata:
   rabbitdata:
+  promdata:
+  grafanadata:
