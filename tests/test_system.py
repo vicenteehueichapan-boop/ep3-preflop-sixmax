@@ -1,11 +1,10 @@
 import json
-from pathlib import Path
 
 import pytest
 from sqlalchemy import func, select
 
 from app.config import Settings
-from app.db import Analysis, Outbox, ProcessedEvent, User, process_event
+from app.db import Outbox, ProcessedEvent, User, process_event
 from app.inference import InferenceUnavailable, validate_prediction
 from app.main import hasher
 from app.model import Predictor

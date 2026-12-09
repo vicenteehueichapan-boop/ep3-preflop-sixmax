@@ -1,0 +1,11 @@
+# Lint en CI: errores reales (pyflakes, sintaxis) y bugs probables (bugbear).
+target-version = "py312"
+line-length = 160
+extend-exclude = ["frontend", "output", "artifacts", "data"]
+
+[lint]
+select = ["F", "E9", "B"]
+
+[lint.flake8-bugbear]
+# FastAPI declara dependencias con Depends() en los valores por defecto: es el patrón oficial.
+extend-immutable-calls = ["fastapi.Depends"]

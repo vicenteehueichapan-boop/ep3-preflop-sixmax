@@ -36,5 +36,5 @@ class Predictor:
         raw_action = ACTIONS[max(range(3), key=lambda i: scores[i])]
         action = ACTIONS[max(legal, key=lambda i: scores[i])]
         return {"action": action, "raw_action": raw_action,
-                "scores": dict(zip(ACTIONS, scores)), "model_version": self.metadata["version"]}
+                "scores": dict(zip(ACTIONS, scores, strict=True)), "model_version": self.metadata["version"]}
 

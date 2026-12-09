@@ -1,6 +1,5 @@
 """SSM solo contra la instancia nueva registrada y etiquetada por este proyecto."""
 import argparse
-import json
 import time
 
 from cloud import PREFIX, client, load

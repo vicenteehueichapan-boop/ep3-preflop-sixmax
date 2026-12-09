@@ -31,4 +31,5 @@ def invoke(data: Input):
 
 if __name__ == '__main__':
     import uvicorn
-    uvicorn.run(app, host='0.0.0.0', port=8080, log_level='info')
+    # SageMaker enruta /ping e /invocations al puerto 8080 del contenedor: debe escuchar en todas sus interfaces.
+    uvicorn.run(app, host='0.0.0.0', port=8080, log_level='info')  # nosec B104

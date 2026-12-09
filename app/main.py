@@ -3,10 +3,9 @@ import logging
 import threading
 import time
 import uuid
-from collections import defaultdict, deque
+from collections import deque
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 from urllib.parse import urlsplit
 
 import jwt
@@ -23,7 +22,7 @@ from app.config import Settings
 from app.db import Analysis, Outbox, ProcessedEvent, User, database, process_event
 from app import metrics
 from app.inference import InferenceUnavailable, LocalInference, SageMakerInference
-from app.policy import ROOT, ACTIONS, expected_actions, policy, reference, state_for
+from app.policy import ROOT, expected_actions, policy, reference, state_for
 
 log = logging.getLogger("preflop")
 hasher = PasswordHasher()

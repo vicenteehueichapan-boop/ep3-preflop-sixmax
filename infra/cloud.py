@@ -1,10 +1,8 @@
 """Despliegue aislado. No contiene operaciones de eliminacion ni altera recursos ajenos."""
 import argparse
-import base64
 import json
 import os
 import tarfile
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 
